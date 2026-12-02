@@ -339,6 +339,43 @@ omgw add ~/projects -r
 
 ---
 
+## Clone Repository
+
+```
+omgw clone <repository> [flags]
+```
+
+Clone a git repository into the workspace directory and add it to the workspace in one step. The repository is cloned to `<workspace>/<name>`, where `<name>` is taken from the repository URL the same way `git clone` does.
+
+### Flags
+
+| Flag | Short | Default | Description |
+|------|-------|---------|-------------|
+| `--tag` | `-t` | | Tag to add to the cloned repository. Repeat to add several. |
+| `--user` | `-u` | git's default identity | [User profile](commands-user.md) to assign to the cloned repository |
+
+With `-u`, the profile's `user.name` and `user.email` (and signing settings, if any) are written to the clone's local git config, exactly as `omgw user assign` does. Without `-u`, the repository keeps git's default identity — your global or `includeIf` configuration.
+
+The tag, the profile, and the destination are all checked before anything is downloaded. The command stops without cloning when the profile does not exist or when `<workspace>/<name>` is already present; use `omgw add` to track a repository that is already on disk.
+
+**Examples:**
+
+```bash
+# Clone into the workspace and track it
+omgw clone git@github.com:org/my-repo.git
+
+# Clone and tag
+omgw clone https://github.com/org/my-repo.git -t backend
+
+# Clone and assign the "work" profile
+omgw clone git@github.com:org/my-repo.git -u work
+
+# Several tags and a profile
+omgw clone git@github.com:org/my-repo.git -t backend -t go -u work
+```
+
+---
+
 ## Refresh Workspace
 
 ```
