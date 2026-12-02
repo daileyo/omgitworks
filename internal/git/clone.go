@@ -1,6 +1,7 @@
 package git
 
 import (
+	"context"
 	"fmt"
 	"io"
 	"os/exec"
@@ -12,7 +13,7 @@ import (
 // silent; pass nil to discard it.
 func Clone(url, destPath string, out io.Writer) error {
 	// "--" stops a URL beginning with "-" from being read as a git option.
-	cmd := exec.Command("git", "clone", "--", url, destPath)
+	cmd := exec.CommandContext(context.Background(), "git", "clone", "--", url, destPath)
 	cmd.Stdout = out
 	cmd.Stderr = out
 	if err := cmd.Run(); err != nil {
