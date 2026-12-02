@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.7.0](https://github.com/daileyo/omgitworks/compare/v3.6.0...v3.7.0) (2026-12-02)
+
+
+### Features
+
+* **clone:** add omgw clone command ([9b0bc5c](https://github.com/daileyo/omgitworks/commit/9b0bc5c48a3c4b95f5d5fc0be5895866a074535e))
+
+
+### Bug Fixes
+
+* **clone:** run git clone with a context ([1029f1a](https://github.com/daileyo/omgitworks/commit/1029f1a347f558d99a042bc6a7b713a248adc64d))
+
 ## [3.6.0](https://github.com/daileyo/omgitworks/compare/v3.5.0...v3.6.0) (2026-10-27)
 
 
