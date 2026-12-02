@@ -7,7 +7,7 @@ import (
 
 func TestShellTemplatesRouteSubcommands(t *testing.T) {
 	// Verify shell templates include all subcommand names in the routing pattern
-	subcommands := []string{"list", "init", "add", "refresh", "print-workspace", "tag", "user"}
+	subcommands := []string{"list", "init", "add", "clone", "refresh", "print-workspace", "tag", "user"}
 
 	templates := []struct {
 		name     string

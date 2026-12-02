@@ -13,7 +13,7 @@ A lightweight, cross-platform CLI tool for discovering, organizing, and navigati
 
 ## Features
 
-- **Subcommand-Based CLI**: Clean command structure with `list`, `init`, `add`, `refresh`, `cd`, `tag`, `user`, `parent`, and `worktree` subcommands
+- **Subcommand-Based CLI**: Clean command structure with `list`, `init`, `add`, `clone`, `refresh`, `cd`, `tag`, `user`, `parent`, and `worktree` subcommands
 - **Compact Default View**: Multi-column repository names at a glance, with verbose modes for detailed tables
 - **Repository Discovery**: Automatically find all git repositories in a directory tree
 - **Automatic Classification**: Detect repository type (GitHub, GitLab, Azure DevOps, Bitbucket) from remote URLs

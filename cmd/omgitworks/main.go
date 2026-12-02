@@ -52,6 +52,7 @@ Commands:
   gws list -y=github                     # Filter by GitHub, show type column
   gws init                               # Initialize workspace in current directory
   gws add                                # Add current directory to workspace
+  gws clone <url>                        # Clone a repository into the workspace and track it
   gws refresh                            # Refresh repository metadata
 
 Navigation:

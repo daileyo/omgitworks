@@ -45,7 +45,7 @@ function omgw() {
     return
   fi
   case "$1" in
-    list|init|add|refresh|print-workspace|tag|user|completion|shell-init|help|__*) {BIN} "$@" ;;
+    list|init|add|clone|refresh|print-workspace|tag|user|completion|shell-init|help|__*) {BIN} "$@" ;;
     worktree)
       case "$2" in
         list|align|add|remove|rm|refresh|""|-*) {BIN} "$@" ;;
@@ -125,7 +125,7 @@ function omgw() {
     return
   fi
   case "$1" in
-    list|init|add|refresh|print-workspace|tag|user|completion|shell-init|help|__*) {BIN} "$@"; return ;;
+    list|init|add|clone|refresh|print-workspace|tag|user|completion|shell-init|help|__*) {BIN} "$@"; return ;;
     worktree)
       case "$2" in
         list|align|add|remove|rm|refresh|""|-*) {BIN} "$@" ;;
@@ -195,7 +195,7 @@ function omgw {
     }
 
     switch -Regex ($first) {
-        '^(list|init|add|refresh|print-workspace|tag|user|completion|shell-init|help|__.*)$' {
+        '^(list|init|add|clone|refresh|print-workspace|tag|user|completion|shell-init|help|__.*)$' {
             & {BIN} @args
             return
         }

@@ -299,7 +299,7 @@ func TestTagCmdAliasOnRoot(t *testing.T) {
 }
 
 func TestSubcommandsRegistered(t *testing.T) {
-	expectedSubcommands := []string{"list", "init", "add", "refresh", "print-workspace", "tag", "user"}
+	expectedSubcommands := []string{"list", "init", "add", "clone", "refresh", "print-workspace", "tag", "user"}
 
 	for _, name := range expectedSubcommands {
 		t.Run(name, func(t *testing.T) {
