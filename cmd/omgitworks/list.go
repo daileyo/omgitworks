@@ -416,7 +416,7 @@ func runList(opts ListOptions) error {
 		if opts.OutputFormat == "json" {
 			fmt.Println("[]")
 		} else {
-			fmt.Println("No repositories found. Run 'gws init' to discover repositories.")
+			fmt.Println("No repositories found. Run 'gws refresh' to discover repositories, or 'gws init <name>' to create one.")
 		}
 		return nil
 	}

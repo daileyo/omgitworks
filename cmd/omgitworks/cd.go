@@ -53,7 +53,7 @@ func runCd(quiet bool, stdout, stderr io.Writer) error {
 		fmt.Fprintln(stderr, "Error: workspace not initialized")
 		fmt.Fprintln(stderr, "")
 		fmt.Fprintln(stderr, "To get started, navigate to your projects directory and run:")
-		fmt.Fprintln(stderr, "  gws init")
+		fmt.Fprintln(stderr, "  gws init --omgw")
 		return fmt.Errorf("workspace not initialized")
 	}
 
@@ -65,7 +65,7 @@ func runCd(quiet bool, stdout, stderr io.Writer) error {
 	// Don't hand the shell a dead path — report it here instead.
 	info, err := os.Stat(cfg.Workspace)
 	if err != nil {
-		return fmt.Errorf("workspace directory not found: %s\n\nRe-run 'gws init <directory>' to point gws at the right place", cfg.Workspace)
+		return fmt.Errorf("workspace directory not found: %s\n\nRe-run 'gws init --omgw <directory>' to point gws at the right place", cfg.Workspace)
 	}
 	if !info.IsDir() {
 		return fmt.Errorf("workspace path is not a directory: %s", cfg.Workspace)

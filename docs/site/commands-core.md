@@ -4,7 +4,7 @@
 
 ### Automatic Classification
 
-When repositories are discovered with `omgw init`, they are automatically classified based on their remote URL:
+When repositories are discovered with `omgw init --omgw`, they are automatically classified based on their remote URL:
 
 | Repository Type | Detected From |
 |----------------|---------------|
@@ -275,10 +275,13 @@ omgw list -o json -YTP
 ## Initialize Workspace
 
 ```
-omgw init [directory]
+omgw init --omgw [directory]
 ```
 
-Initialize a workspace by scanning a directory for git repositories. Defaults to the current directory if no path is given.
+Initialize the omgw workspace by scanning a directory for git repositories. Defaults to the current directory if no path is given. Run this once, before any other command.
+
+!!! warning "Changed in v4.0.0"
+    Before v4.0.0, workspace setup was a plain `omgw init [directory]`. That form now [creates a new repository](#create-repository), so workspace setup needs the `--omgw` flag. A path given without the flag (`omgw init ~/projects`) is rejected with a pointer to `--omgw`; nothing is created.
 
 **What it does:**
 
@@ -291,13 +294,54 @@ Initialize a workspace by scanning a directory for git repositories. Defaults to
 
 ```bash
 # Initialize in current directory
-omgw init
+omgw init --omgw
 
 # Initialize in a specific directory
-omgw init ~/projects
+omgw init --omgw ~/projects
 
 # Initialize with absolute path
-omgw init /path/to/your/workspace
+omgw init --omgw /path/to/your/workspace
+```
+
+---
+
+## Create Repository
+
+```
+omgw init <name> [flags]
+```
+
+Create a new, empty git repository and add it to the workspace in one step. The repository is created at `<workspace>/<name>` with `git init`. The workspace must already be initialized with `omgw init --omgw`.
+
+### Flags
+
+| Flag | Short | Default | Description |
+|------|-------|---------|-------------|
+| `--user` | `-u` | git's default identity | [User profile](commands-user.md) to assign to the new repository |
+| `--path` | `-p` | the workspace | Directory to create the repository in |
+| `--repo` | | on | Create a repository. This is the default; the flag only spells it out. |
+| `--omgw` | | off | [Initialize the workspace](#initialize-workspace) instead. Cannot be combined with `--repo`, `-u`, or `-p`. |
+
+With `-u`, the profile's `user.name` and `user.email` (and signing settings, if any) are written to the new repository's local git config, exactly as `omgw user assign` does. Without `-u`, the repository keeps git's default identity — your global or `includeIf` configuration.
+
+With `-p`, the repository is created at `<path>/<name>` rather than in the workspace, and is still tracked. When that location is outside the workspace, a symlink to it is placed at `<workspace>/<name>`, as `omgw add` does. A relative path is resolved against the current directory, and missing directories are created.
+
+`<name>` is a single directory name, not a path; use `-p` to choose the location. The name, the profile, and the destination are all checked before anything is created. The command stops when the profile does not exist, when the destination is already a git repository (use `omgw add` to track it), or when `-p` points outside the workspace and `<workspace>/<name>` is already taken. A destination that exists as a plain directory is initialized in place and its files are left alone.
+
+**Examples:**
+
+```bash
+# Create <workspace>/my-new-repo and track it
+omgw init my-new-repo
+
+# Create it and assign the "personal" profile
+omgw init my-new-repo -u personal
+
+# Create ~/elsewhere/my-new-repo and track it
+omgw init my-new-repo -p ~/elsewhere
+
+# The default mode, spelled out
+omgw init --repo my-new-repo
 ```
 
 ---

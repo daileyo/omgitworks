@@ -80,7 +80,7 @@ func runClone(url string, opts cloneOptions, gitOut io.Writer) error {
 	if !exists {
 		fmt.Fprintln(os.Stderr, "Error: workspace not initialized")
 		fmt.Fprintln(os.Stderr, "")
-		fmt.Fprintln(os.Stderr, "Run omgw init first to create a workspace.")
+		fmt.Fprintln(os.Stderr, "Run omgw init --omgw first to create a workspace.")
 		return fmt.Errorf("workspace not initialized")
 	}
 
@@ -118,27 +118,8 @@ func runClone(url string, opts cloneOptions, gitOut io.Writer) error {
 		return err
 	}
 
-	newRepo, err := buildRepository(destPath)
-	if err != nil {
-		return fmt.Errorf("cloned to %s but failed to read repository metadata: %w", destPath, err)
-	}
-	newRepo.Tags = tags
-
-	// Record the identity git resolves for the clone, exactly as 'add' does.
-	singleRepo := []config.Repository{*newRepo}
-	detectUserForRepos(singleRepo, cfg.Profiles)
-	cfg.Repositories = append(cfg.Repositories, singleRepo[0])
-	syncProfilesFromRepos(cfg)
-
-	if profile != nil {
-		if err := user.AssignLocal(destPath, *profile); err != nil {
-			return fmt.Errorf("cloned to %s but failed to assign profile '%s': %w", destPath, profile.Name, err)
-		}
-		repo := &cfg.Repositories[len(cfg.Repositories)-1]
-		repo.User = profile.GitName
-		repo.Email = profile.Email
-		repo.SigningEnabled = profile.SignCommits
-		repo.UserSource = config.UserSourceLocal
+	if err := trackNewRepository(cfg, destPath, tags, profile); err != nil {
+		return fmt.Errorf("cloned to %s but %w", destPath, err)
 	}
 
 	if err := config.Save(cfg); err != nil {
@@ -151,6 +132,38 @@ func runClone(url string, opts cloneOptions, gitOut io.Writer) error {
 	}
 	if profile != nil {
 		fmt.Printf("  user: %s (%s <%s>)\n", profile.Name, profile.GitName, profile.Email)
+	}
+
+	return nil
+}
+
+// trackNewRepository appends the freshly created repository at path to cfg,
+// records the identity git resolves for it exactly as 'add' does, and, when
+// profile is non-nil, assigns that profile to the repository's local git
+// config. The caller saves cfg.
+func trackNewRepository(cfg *config.Config, path string, tags []string, profile *config.Profile) error {
+	newRepo, err := buildRepository(path)
+	if err != nil {
+		return fmt.Errorf("failed to read repository metadata: %w", err)
+	}
+	if tags != nil {
+		newRepo.Tags = tags
+	}
+
+	singleRepo := []config.Repository{*newRepo}
+	detectUserForRepos(singleRepo, cfg.Profiles)
+	cfg.Repositories = append(cfg.Repositories, singleRepo[0])
+	syncProfilesFromRepos(cfg)
+	repo := &cfg.Repositories[len(cfg.Repositories)-1]
+
+	if profile != nil {
+		if err := user.AssignLocal(path, *profile); err != nil {
+			return fmt.Errorf("failed to assign profile '%s': %w", profile.Name, err)
+		}
+		repo.User = profile.GitName
+		repo.Email = profile.Email
+		repo.SigningEnabled = profile.SignCommits
+		repo.UserSource = config.UserSourceLocal
 	}
 
 	return nil

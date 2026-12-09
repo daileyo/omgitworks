@@ -307,7 +307,7 @@ func TestRunRefresh_PicksUpGlobalUserAddedAfterInit(t *testing.T) {
 	createInitTestRepo(t, filepath.Join(workspaceDir, "my-repo"))
 	withTempWorkdir(t, workspaceDir)
 
-	if err := runInit(""); err != nil {
+	if err := runInitWorkspace(""); err != nil {
 		t.Fatalf("runInit returned error: %v", err)
 	}
 	cfg, err := config.Load()

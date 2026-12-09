@@ -131,8 +131,8 @@ func TestRunCd_UninitializedWorkspace(t *testing.T) {
 	if !strings.Contains(out, "workspace not initialized") {
 		t.Errorf("stderr should report the workspace is not initialized, got %q", out)
 	}
-	if !strings.Contains(out, "gws init") {
-		t.Errorf("stderr should suggest 'gws init', got %q", out)
+	if !strings.Contains(out, "gws init --omgw") {
+		t.Errorf("stderr should suggest 'gws init --omgw', got %q", out)
 	}
 	if stdout.Len() != 0 {
 		t.Errorf("stdout should stay empty on error, got %q", stdout.String())

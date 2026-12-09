@@ -50,7 +50,8 @@ Commands:
   gws list -v                            # Show type, visibility, tags, path
   gws list -vv                           # Show all columns including status, user, remote
   gws list -y=github                     # Filter by GitHub, show type column
-  gws init                               # Initialize workspace in current directory
+  gws init --omgw                        # Initialize workspace in current directory
+  gws init <name>                        # Create a new repository in the workspace and track it
   gws add                                # Add current directory to workspace
   gws clone <url>                        # Clone a repository into the workspace and track it
   gws refresh                            # Refresh repository metadata
@@ -92,7 +93,7 @@ This provides 'gws cd' for the workspace root — no helper function needed.`,
 			fmt.Fprintln(os.Stderr, "Error: workspace not initialized")
 			fmt.Fprintln(os.Stderr, "")
 			fmt.Fprintln(os.Stderr, "To get started, navigate to your projects directory and run:")
-			fmt.Fprintln(os.Stderr, "  gws init")
+			fmt.Fprintln(os.Stderr, "  gws init --omgw")
 			return fmt.Errorf("workspace not initialized")
 		}
 
