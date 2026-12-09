@@ -9,7 +9,7 @@ Prior to v2.6.0, `omgw` used root-level flags for all operations (e.g., `omgw --
 | Deprecated Flag | Short | Replacement |
 |----------------|-------|-------------|
 | `--list` | `-l` | `omgw list` |
-| `--init` | `-i` | `omgw init` |
+| `--init` | `-i` | `omgw init --omgw` |
 | `--add` | `-a` | `omgw add [path]` |
 | `--recursive` | `-v` | `omgw add --recursive` |
 | `--refresh` | `-r` | `omgw refresh` |
@@ -60,7 +60,7 @@ omgw --user --update my-repo work
 ```bash
 omgw list --type github -S
 omgw tag add my-repo personal
-omgw init ~/projects
+omgw init --omgw ~/projects
 omgw user assign my-repo work
 ```
 

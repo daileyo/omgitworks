@@ -207,7 +207,7 @@ func readLegacyConfig() ([]byte, error) {
 	data, err := os.ReadFile(legacyPath)
 	if err != nil {
 		if os.IsNotExist(err) {
-			return nil, fmt.Errorf("workspace not initialized: run 'gws init <directory>' first")
+			return nil, fmt.Errorf("workspace not initialized: run 'gws init --omgw <directory>' first")
 		}
 		return nil, fmt.Errorf("failed to read config file: %w", err)
 	}

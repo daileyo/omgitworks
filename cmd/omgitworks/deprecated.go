@@ -96,7 +96,7 @@ func registerDeprecatedFlags(root *cobra.Command) {
 // depWarnings maps deprecated flag names to their replacement forms.
 var depWarnings = map[string]string{
 	"list":            "gws list",
-	"init":            "gws init",
+	"init":            "gws init --omgw",
 	"add":             "gws add [path]",
 	"recursive":       "gws add --recursive",
 	"refresh":         "gws refresh",
@@ -195,7 +195,7 @@ func handleDeprecatedFlags(cmd *cobra.Command, args []string) (bool, error) {
 	// Dispatch deprecated init
 	if depInit {
 		emitDeprecationWarnings(cmd)
-		return true, runInit("")
+		return true, runInitWorkspace("")
 	}
 
 	// Dispatch deprecated add
@@ -222,7 +222,7 @@ func handleDeprecatedFlags(cmd *cobra.Command, args []string) (bool, error) {
 			fmt.Fprintln(os.Stderr, "Error: workspace not initialized")
 			fmt.Fprintln(os.Stderr, "")
 			fmt.Fprintln(os.Stderr, "To get started, navigate to your projects directory and run:")
-			fmt.Fprintln(os.Stderr, "  gws init")
+			fmt.Fprintln(os.Stderr, "  gws init --omgw")
 			return true, fmt.Errorf("workspace not initialized")
 		}
 	}

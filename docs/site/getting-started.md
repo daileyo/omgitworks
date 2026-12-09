@@ -137,13 +137,13 @@ Scan a directory for git repositories:
 
 ```bash
 # Initialize in current directory
-omgw init
+omgw init --omgw
 
 # Initialize in a specific directory
-omgw init ~/projects
+omgw init --omgw ~/projects
 
 # Initialize with absolute path
-omgw init /path/to/your/workspace
+omgw init --omgw /path/to/your/workspace
 ```
 
 This command will:

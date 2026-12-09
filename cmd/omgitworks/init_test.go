@@ -75,7 +75,7 @@ func withTempWorkdir(t *testing.T, dir string) {
 	t.Cleanup(func() { _ = os.Chdir(orig) })
 }
 
-func TestRunInit_HappyPath(t *testing.T) {
+func TestRunInitWorkspace_HappyPath(t *testing.T) {
 	withTempHome(t)
 
 	workspaceDir := t.TempDir()
@@ -90,8 +90,8 @@ func TestRunInit_HappyPath(t *testing.T) {
 		t.Fatalf("Failed to resolve symlinks for workspace dir: %v", err)
 	}
 
-	if err := runInit(""); err != nil {
-		t.Fatalf("runInit returned unexpected error: %v", err)
+	if err := runInitWorkspace(""); err != nil {
+		t.Fatalf("runInitWorkspace returned unexpected error: %v", err)
 	}
 
 	cfg, err := config.Load()
@@ -109,15 +109,15 @@ func TestRunInit_HappyPath(t *testing.T) {
 	}
 }
 
-func TestRunInit_AlreadyInitialized(t *testing.T) {
+func TestRunInitWorkspace_AlreadyInitialized(t *testing.T) {
 	withTempHome(t)
 
 	workspaceDir := t.TempDir()
 	withTempWorkdir(t, workspaceDir)
 
 	// First init creates the workspace
-	if err := runInit(""); err != nil {
-		t.Fatalf("First runInit failed: %v", err)
+	if err := runInitWorkspace(""); err != nil {
+		t.Fatalf("First runInitWorkspace failed: %v", err)
 	}
 
 	originalCfg, err := config.Load()
@@ -126,8 +126,8 @@ func TestRunInit_AlreadyInitialized(t *testing.T) {
 	}
 
 	// Second init should return nil (exit 0) without overwriting the config
-	if err := runInit(""); err != nil {
-		t.Errorf("Second runInit should return nil (already-initialized guard), got: %v", err)
+	if err := runInitWorkspace(""); err != nil {
+		t.Errorf("Second runInitWorkspace should return nil (already-initialized guard), got: %v", err)
 	}
 
 	cfg, err := config.Load()
@@ -139,14 +139,14 @@ func TestRunInit_AlreadyInitialized(t *testing.T) {
 	}
 }
 
-func TestRunInit_EmptyDirectory(t *testing.T) {
+func TestRunInitWorkspace_EmptyDirectory(t *testing.T) {
 	withTempHome(t)
 
 	workspaceDir := t.TempDir() // no git repos inside
 	withTempWorkdir(t, workspaceDir)
 
-	if err := runInit(""); err != nil {
-		t.Fatalf("runInit on empty directory returned unexpected error: %v", err)
+	if err := runInitWorkspace(""); err != nil {
+		t.Fatalf("runInitWorkspace on empty directory returned unexpected error: %v", err)
 	}
 
 	cfg, err := config.Load()

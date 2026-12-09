@@ -306,7 +306,7 @@ func TestDepWarningsMap(t *testing.T) {
 	// Verify all expected deprecation mappings exist
 	expected := map[string]string{
 		"list":            "gws list",
-		"init":            "gws init",
+		"init":            "gws init --omgw",
 		"add":             "gws add [path]",
 		"recursive":       "gws add --recursive",
 		"refresh":         "gws refresh",

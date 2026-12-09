@@ -60,7 +60,7 @@ func runAdd(path string, recursive bool) error {
 	if !exists {
 		fmt.Fprintln(os.Stderr, "Error: workspace not initialized")
 		fmt.Fprintln(os.Stderr, "")
-		fmt.Fprintln(os.Stderr, "Run gws init first to create a workspace.")
+		fmt.Fprintln(os.Stderr, "Run gws init --omgw first to create a workspace.")
 		return fmt.Errorf("workspace not initialized")
 	}
 
@@ -150,7 +150,7 @@ func runAddRecursive() error {
 	if !exists {
 		fmt.Fprintln(os.Stderr, "Error: workspace not initialized")
 		fmt.Fprintln(os.Stderr, "")
-		fmt.Fprintln(os.Stderr, "Run gws --init first to create a workspace.")
+		fmt.Fprintln(os.Stderr, "Run gws init --omgw first to create a workspace.")
 		return fmt.Errorf("workspace not initialized")
 	}
 
@@ -272,9 +272,7 @@ func buildRepository(absPath string) (*config.Repository, error) {
 // exists) rather than a fatal failure.
 func createSymlinkIfExternal(cfg *config.Config, repoAbsPath, repoName string) (bool, error) {
 	// Repos inside the workspace don't need a symlink
-	workspacePath := filepath.Clean(cfg.Workspace)
-	repoPath := filepath.Clean(repoAbsPath)
-	if strings.HasPrefix(repoPath, workspacePath+string(filepath.Separator)) || repoPath == workspacePath {
+	if isInsideWorkspace(cfg, repoAbsPath) {
 		return false, nil
 	}
 
