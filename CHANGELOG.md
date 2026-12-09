@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.0.0](https://github.com/daileyo/omgitworks/compare/v3.7.0...v4.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **init:** create a new repo by default
+
+### Features
+
+* **init:** create a new repo by default ([e1629d1](https://github.com/daileyo/omgitworks/commit/e1629d1754abb8d4ae89a17f9c4ba5084c901a95))
+
 ## [3.7.0](https://github.com/daileyo/omgitworks/compare/v3.6.0...v3.7.0) (2026-12-02)
 
 
